@@ -2,7 +2,7 @@
 /dist
 /node_modules
 /build
-.development.env
+.env
 # Logs
 logs
 *.log
