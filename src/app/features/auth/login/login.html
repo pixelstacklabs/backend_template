@@ -1,0 +1,51 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 px-4">
+  <div class="bg-white p-10 rounded-3xl shadow-2xl w-full max-w-md border border-gray-100">
+    <div class="mb-8">
+      <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Welcome back</h2>
+      <p class="text-gray-500 text-sm">Sign in to continue to your account</p>
+    </div>
+
+    <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+      <!-- User ID -->
+      <div class="mb-5">
+        <label class="block text-sm font-semibold text-gray-700 mb-2" for="userId">
+          User ID
+        </label>
+        <input type="text" id="userId" name="userId" ngModel required #userId="ngModel" placeholder="Enter your user ID"
+          class="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all placeholder:text-gray-400 text-gray-900" />
+        <div class="text-red-600 mt-2 text-xs font-medium" *ngIf="userId.invalid && userId.touched">
+          User ID is required
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <label class="block text-sm font-semibold text-gray-700" for="password">
+            Password
+          </label>
+          <a href="#" class="text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors">
+            Forgot?
+          </a>
+        </div>
+        <input type="password" id="password" name="password" ngModel required #password="ngModel"
+          placeholder="Enter your password"
+          class="w-full px-4 py-3.5 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gray-900 focus:border-transparent transition-all placeholder:text-gray-400 text-gray-900" />
+        <div class="text-red-600 mt-2 text-xs font-medium" *ngIf="password.invalid && password.touched">
+          Password is required
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="loginForm.invalid"
+        class="w-full bg-gray-900 text-white py-3.5 rounded-xl font-semibold hover:bg-gray-800 active:scale-98 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-gray-900/10 cursor-pointer">
+        Sign in
+      </button>
+    </form>
+
+    <div class="mt-8 pt-6 border-t border-gray-200">
+      <p class="text-center text-gray-400 text-xs">
+        &copy; 2025 Pixel Labs. All rights reserved.
+      </p>
+    </div>
+  </div>
+</div>

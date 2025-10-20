@@ -1,0 +1,80 @@
+<div
+  class="fixed inset-0 bg-gray-100 bg-opacity-50 backdrop-blur-sm flex items-center justify-center z-50 transition-opacity duration-300"
+  [ngClass]="{'opacity-100': show, 'opacity-0 pointer-events-none': !show}">
+
+  <div class="bg-white rounded-xl shadow-lg w-96 p-6 relative">
+    <h2 class="text-xl font-semibold mb-4">Create Entry</h2>
+
+    <form [formGroup]="entryForm" class="flex flex-col gap-4">
+
+      <!-- Date -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Date</label>
+        <input type="date" formControlName="date"
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black" />
+        <div *ngIf="entryForm.get('date')?.touched && entryForm.get('date')?.invalid" class="text-red-500 text-sm mt-1">
+          Date is required</div>
+      </div>
+
+      <!-- Payment Type -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Payment Type</label>
+        <select formControlName="paymentType"
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black">
+          <option value="Cash">Cash</option>
+          <option value="Bank">Bank</option>
+        </select>
+      </div>
+
+      <!-- Cash In / Cash Out -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Cash Flow</label>
+        <select formControlName="type"
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black">
+          <option value="Cash In">Cash In</option>
+          <option value="Cash Out">Cash Out</option>
+        </select>
+      </div>
+
+      <!-- Particular (search + select) -->
+      <div class="relative">
+        <label class="block text-sm font-medium text-gray-700 mb-1">Particular</label>
+        <input type="text" formControlName="particulars" (input)="onSearchParticular($event)"
+          placeholder="Search or add new particular"
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black" />
+
+        <!-- Dropdown -->
+        <ul *ngIf="filteredParticulars.length > 0 && entryForm.get('particulars')?.value"
+          class="absolute z-10 bg-white border border-gray-200 rounded-md shadow-md mt-1 w-full max-h-40 overflow-auto">
+          <li *ngFor="let p of filteredParticulars" (click)="selectParticular(p)"
+            class="px-3 py-2 hover:bg-gray-100 cursor-pointer">
+            {{ p }}
+          </li>
+        </ul>
+
+        <div *ngIf="entryForm.get('particulars')?.touched && entryForm.get('particulars')?.invalid"
+          class="text-red-500 text-sm mt-1">Particular is required</div>
+      </div>
+
+      <!-- Amount -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Amount</label>
+        <input type="number" formControlName="amount"
+          class="w-full border border-gray-300 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black"
+          placeholder="Enter amount" />
+        <div *ngIf="entryForm.get('amount')?.touched && entryForm.get('amount')?.invalid"
+          class="text-red-500 text-sm mt-1">Amount is required</div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex justify-end gap-3 mt-4">
+        <button type="button" class="px-4 py-2 rounded bg-gray-200 hover:bg-gray-300"
+          (click)="onClose()">Cancel</button>
+        <button type="button" class="px-4 py-2 rounded bg-black text-white hover:bg-gray-800"
+          (click)="onSave()">Save</button>
+        <button type="button" class="px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700"
+          (click)="onSaveAndNew()">Save & New</button>
+      </div>
+    </form>
+  </div>
+</div>
