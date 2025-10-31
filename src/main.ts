@@ -29,7 +29,7 @@ async function bootstrap() {
   }));
   app.useGlobalFilters(new GlobalExceptionFilter())
   app.use(helmet())
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 4000);
   Logger.log(`🚀 App is listening on http://localhost:${process.env.PORT}`, 'Bootstrap');
   connection.on('error', (err) => {
     Logger.error(`❌ MongoDB connection error: ${err}`, '', 'Mongoose');
